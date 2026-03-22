@@ -1,0 +1,10 @@
+devpathai123
+postgresql://postgres:devpathai123@db.aywmbbswzdfjapqzzdyf.supabase.co:5432/postgres
+
+Jalankan mode development berurutan:
+npm run dev:backend
+npm run dev:frontend
+npm run dev:electron
+
+Jalankan: npm run dist:desktop
+Ambil file exe dari: electron/dist/

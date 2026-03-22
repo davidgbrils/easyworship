@@ -1,0 +1,36 @@
+{
+  "name": "easyworship",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aplikasi desktop presentasi gereja modern berbasis Electron + React + Go + Supabase",
+  "workspaces": [
+    "app",
+    "electron",
+    "frontend",
+    "renderer",
+    "shared"
+  ],
+  "scripts": {
+    "dev:frontend": "npm run dev --workspace frontend",
+    "dev:backend": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Set-Location './backend'; if (Get-Command go -ErrorAction SilentlyContinue) { go run ./cmd/server } elseif (Test-Path 'C:/Program Files/Go/bin/go.exe') { & 'C:/Program Files/Go/bin/go.exe' run ./cmd/server } else { Write-Error 'Go tidak ditemukan. Tambahkan Go ke PATH atau instal di C:/Program Files/Go.'; exit 1 }\"",
+    "dev:renderer": "npm run dev --workspace renderer",
+    "dev:electron": "npm run dev --workspace electron",
+    "build:frontend": "npm run build --workspace frontend",
+    "build:renderer": "npm run build --workspace renderer",
+    "build:electron": "npm run build --workspace electron",
+    "build:all": "npm run build:renderer && npm run build:frontend && npm run build:electron",
+    "dist:desktop": "npm run build:renderer && npm run build:frontend && npm run dist --workspace electron",
+    "test:frontend": "npm run test --workspace frontend",
+    "test:backend": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"Set-Location './backend'; if (Get-Command go -ErrorAction SilentlyContinue) { go test ./... } elseif (Test-Path 'C:/Program Files/Go/bin/go.exe') { & 'C:/Program Files/Go/bin/go.exe' test ./... } else { Write-Error 'Go tidak ditemukan. Tambahkan Go ke PATH atau instal di C:/Program Files/Go.'; exit 1 }\"",
+    "lint:frontend": "npm run lint --workspace frontend"
+  },
+  "keywords": [
+    "easyworship",
+    "electron",
+    "react",
+    "golang",
+    "supabase"
+  ],
+  "author": "",
+  "license": "MIT"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "@easyworship/renderer",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "scripts": {
+    "dev": "tsc -w",
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "three": "^0.174.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "@types/three": "^0.174.0"
+  }
+}

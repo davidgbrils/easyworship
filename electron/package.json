@@ -1,0 +1,73 @@
+{
+  "name": "electron",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Runtime desktop EasyWorship Modern",
+  "author": "EasyWorship Modern Team",
+  "main": "main.js",
+  "scripts": {
+    "dev": "electron .",
+    "build": "electron-builder --dir --publish never",
+    "dist": "electron-builder --win nsis --publish never"
+  },
+  "dependencies": {
+    "electron-store": "^9.0.0",
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.easyworship.modern",
+    "productName": "EasyWorship Modern",
+    "artifactName": "EasyWorship-Modern-Setup-${version}.${ext}",
+    "directories": {
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "../frontend/dist",
+        "to": "frontend/dist",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "build/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "GANTI_OWNER_GITHUB",
+        "repo": "GANTI_REPO_RILIS",
+        "private": false,
+        "releaseType": "release"
+      }
+    ],
+    "extraMetadata": {
+      "productName": "EasyWorship Modern",
+      "description": "Software presentasi gereja modern dengan live display multi layar",
+      "author": "EasyWorship Modern Team"
+    }
+  }
+}
